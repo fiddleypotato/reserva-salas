@@ -3,7 +3,7 @@
 Projeto desenvolvido no âmbito da Unidade Curricular de **Engenharia de Software** (Licenciatura em Engenharia Informática — ISTEC Lisboa, 2026/2027).
 
 * **Domínio:** Reservas de salas e laboratórios
-* **Elementos do Grupo:** `[Elemento 1]` e `[Elemento 2]` *(preencher localmente antes do commit)*
+* **Elementos do Grupo:** `Pedro Rotoli` e `Duarte Costa`
 
 ## 1. Visão Geral do Sistema
 

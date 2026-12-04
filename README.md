@@ -60,11 +60,12 @@ Em conformidade com as regras da Unidade Curricular, o grupo utiliza ferramentas
 Todos os artefactos de engenharia do projeto encontram-se na pasta `docs/`:
 
 ```text
-├── README.md                              # Apresentação do projeto, stack e declaração de IA
+├── README.md                                  # Apresentação do projeto, stack e declaração de IA
 └── docs/
-    ├── 01-visao-do-sistema.md             # Visão detalhada do sistema, problema, utilizadores e âmbito
-    ├── 02-stakeholders.md                 # Identificação, classificação, matriz poder-interesse e comunicação
-    ├── 03-registo-de-riscos.md            # Registo de riscos (incluindo riscos associados à IA) e mitigação
-    ├── 04-modelo-de-processo.md           # Modelo de processo escolhido, justificação e comparação
-    └── 05-product-backlog-inicial.md      # Product Goal, Product Backlog inicial (MoSCoW) e Definition of Done
+    └── E1/
+        ├── 01-visao-do-sistema.md             # Visão detalhada do sistema, problema, utilizadores e âmbito
+        ├── 02-stakeholders.md                 # Identificação, classificação, matriz poder-interesse e comunicação
+        ├── 03-registo-de-riscos.md            # Registo de riscos (incluindo riscos associados à IA) e mitigação
+        ├── 04-modelo-de-processo.md           # Modelo de processo escolhido, justificação e comparação
+        └── 05-product-backlog-inicial.md      # Product Goal, Product Backlog inicial (MoSCoW) e Definition of Done
 ```

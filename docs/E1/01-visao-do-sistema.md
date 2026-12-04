@@ -66,7 +66,7 @@ Em conformidade com as boas práticas de Engenharia de Requisitos, define-se exp
 
 * **Notificações de Confirmação:** Envio/apresentação de notificações limitadas exclusivamente à **confirmação de reserva** e à **confirmação de cancelamento**.
 
-* **Auditoria Básica de Marcações:** Registo do autor, data/hora de criação, estado da reserva (confirmada, cancelada) e registo de cancelamento.
+*   **Auditoria Básica de Marcações:** Registo do autor, data/hora de criação, estado da reserva (`Confirmada`, `Cancelada` ou `Sobreposta`) e registo de cancelamento.
 
 ### 4.2. Fora do Âmbito (Out-of-Scope)
 

@@ -4,21 +4,21 @@
 
 **Modelo Escolhido:** **Modelo Iterativo e Incremental** (operacionalizado através da *framework* ágil **Scrum** e complementado por práticas técnicas de **eXtreme Programming — XP**).
 
-O desenvolvimento é organizado em ciclos curtos e sucessivos (*Sprints*). Em cada ciclo, a equipa percorre as atividades fundamentais da engenharia de software (planeamento, análise, desenho, implementação e testes), produzindo no final um incremento funcional, testado e pronto a validar pelos utilizadores.
+O desenvolvimento é organizado em ciclos curtos e sucessivos (*Sprints* — executados nos dois *Sprints* de janeiro). Ao longo destes ciclos, a equipa percorre as atividades fundamentais da engenharia de software (planeamento, análise, desenho, implementação e testes), produzindo no final de cada iteração um incremento funcional, testado e pronto a validar pelos utilizadores.
 
 ### 1.1. Planeamento Evolutivo por Incrementos
 
-Para mitigar riscos técnicos cedo e garantir a entrega antecipada de valor, a evolução do **Sistema de Reservas de Salas e Laboratórios** estrutura-se em três grandes incrementos funcionais:
+Para mitigar riscos técnicos cedo e garantir a entrega antecipada de valor ao longo dos dois *Sprints* de janeiro (Sprint 1: Incremento 1 e base do Incremento 2; Sprint 2: conclusão do Incremento 2 e Incremento 3), a evolução do **Sistema de Reservas de Salas e Laboratórios** estrutura-se em três grandes incrementos funcionais:
 
-* **Incremento 1 (Núcleo / MVP):** Autenticação por perfil, gestão básica de salas e laboratórios, consulta de disponibilidade e criação de reservas simples com prevenção base de conflitos de horário.
-* **Incremento 2 (Regras de Negócio e Prioridades):** Implementação do motor de prioridades entre perfis (Docentes, Alunos e Serviços), regras diferenciadas de antecedência, políticas de cancelamento e libertação automática de espaços.
-* **Incremento 3 (Gestão Avançada e Notificações):** Painel completo dos Serviços de Gestão de Espaços (bloqueios de manutenção e gestão de exceções), notificações automáticas e refinamentos de usabilidade baseados no *feedback* recolhido.
+* **Incremento 1 (Núcleo / MVP):** Autenticação por perfil (com conta de administrador inicial provisionada na instalação), alteração da própria palavra-passe, gestão básica de salas e laboratórios (incluindo períodos definidos de manutenção e desativação), consulta de disponibilidade, criação de reservas simples com prevenção base de conflitos de horário e consulta/cancelamento pessoal.
+* **Incremento 2 (Regras de Negócio e Prioridades):** Implementação do motor de regras diferenciadas por perfil (`Aluno`: $1$ reserva/dia até $2\text{h}$ e máximo de $2$ reservas ativas em dias distintos; `Docente`: até $4\text{h}$/dia por sala; `Administrativo`: permissões totais), preempção hierárquica de reservas ($\ge 24\text{h}$ para `Docente` sobre `Aluno`; sem restrição para `Administrativo`), bloqueios operacionais administrativos e políticas de cancelamento tardio.
+* **Incremento 3 (Gestão Avançada, Auditoria e Notificações):** Painel completo dos Serviços Administrativos (gestão de contas de utilizadores a partir da conta de administrador inicial e consulta de auditoria global), fila assíncrona de notificações automáticas por e-mail (SMTP) e sugestões de espaços alternativos livres.
 
 ### 1.2. Justificação pelo Contexto do Projeto
 
 A adoção desta abordagem fundamenta-se nas características técnicas, organizacionais e de domínio do sistema:
 
-* **Refinamento progressivo de regras de negócio sensíveis:** Embora o objetivo central seja claro, os detalhes das regras de prioridade, prazos de cancelamento e exceções dos serviços só ficam totalmente clarificados quando os *stakeholders* (Docentes, Alunos e Serviços de Gestão) interagem com versões reais do sistema. Desenvolver por etapas evita a acumulação de erros lógicos.
+* **Refinamento progressivo de regras de negócio sensíveis:** Embora o objetivo central seja claro, os detalhes das regras de prioridade hierárquica, prazos de cancelamento e operação administrativa só ficam totalmente clarificados quando os *stakeholders* (`Docentes`, `Alunos` e `Serviços Administrativos`) interagem com versões reais do sistema. Desenvolver por etapas evita a acumulação de erros lógicos.
 * **Controlo antecipado de riscos técnicos:** As componentes críticas — nomeadamente o algoritmo de deteção de conflitos de horário, o controlo de acessos por perfil e a gestão de concorrência — são implementadas e testadas logo nas primeiras iterações, reduzindo o risco de falhas de integração tardias.
 * **Entrega contínua de valor e *feedback* rápido:** Garante que, mesmo perante imprevistos de calendário, existe sempre uma versão operacional e estável do núcleo do sistema, permitindo validar protótipos funcionais desde as primeiras semanas.
 * **Adaptação controlada a mudanças:** Um ciclo iterativo permite absorver alterações de requisitos entre *Sprints*, facilitando a análise de impacto, a repriorização do *backlog* e a execução de testes de regressão sem comprometer a estabilidade da solução.
@@ -28,7 +28,7 @@ A adoção desta abordagem fundamenta-se nas características técnicas, organiz
 
 Numa equipa de dimensão reduzida, as responsabilidades são distribuídas de forma colaborativa, ágil e sem hierarquias rígidas:
 
-* **Developers (todos os elementos):** Responsáveis pela análise, especificação, desenho da arquitetura, implementação, revisão de código e execução de testes.
+* **Developers (todos os elementos):** Responsáveis pela análise, especificação, desenho da arquitetura, implementação, revisão de código e execução de testes (assumindo rotativamente as especialidades descritas em **03 — Registo de Riscos**).
 * **Product Owner (acumulação funcional):** Mantém a visão do produto, gere e prioriza o *Product Backlog* e assegura o alinhamento contínuo com as necessidades dos diferentes perfis de utilizador.
 * **Scrum Master (acumulação funcional):** Zela pelo cumprimento dos objetivos de cada iteração, pela remoção de impedimentos e pela garantia da qualidade das entregas (*Definition of Done*).
 
@@ -47,7 +47,7 @@ Para fundamentar a decisão metodológica, o modelo escolhido foi avaliado face 
 
 ### 2.1. Por que não o Modelo em Cascata?
 
-Num modelo em **Cascata**, seria necessário fechar integralmente todas as especificações e diagramas antes de iniciar a implementação, entregando o sistema funcional apenas no final. Num domínio onde a principal dificuldade reside na negociação de prioridades, concorrência de horários e exceções entre alunos, docentes e serviços, congelar requisitos no início aumentaria drasticamente o risco de atrasos e retrabalho.
+Num modelo em **Cascata**, seria necessário fechar integralmente todas as especificações e diagramas antes de iniciar a implementação, entregando o sistema funcional apenas no final. Num domínio onde a principal dificuldade reside na negociação de prioridades, concorrência de horários e exceções entre alunos, docentes e serviços administrativos, congelar requisitos no início aumentaria drasticamente o risco de atrasos e retrabalho.
 
 ### 2.2. Por que não o RUP ou o Modelo em Espiral?
 

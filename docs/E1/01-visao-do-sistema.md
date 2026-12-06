@@ -6,7 +6,7 @@ Numa instituição de ensino superior, a partilha de espaços físicos especiali
 
 Esta abordagem origina os seguintes problemas operacionais:
 
-* **Conflitos de horário (sobreposições):** Dificuldade em validar em tempo real se um espaço já está ocupado ou bloqueado, levando a duplas marcações simultâneas.
+* **Conflitos de horário (sobreposições):** Dificuldade em validar em tempo real se um espaço já está ocupado ou indisponível, levando a duplas marcações simultâneas.
 
 * **Regras de prioridade pouco claras:** Falta de critérios objetivos entre diferentes perfis académicos sobre quem pode aceder e reservar cada tipologia de espaço especializado.
 
@@ -20,11 +20,11 @@ O **Sistema de Gestão de Reservas de Salas e Laboratórios** tem como propósit
 
 ### Objetivos e Metas do Projeto (Critérios SMART)
 
-* **Específico:** Implementar uma aplicação web centralizada para gestão e reserva pontual de laboratórios, salas de estudo e auditórios, com autenticação, controlo de acesso por perfil (RBAC), deteção automática de conflitos de horário e notificações de confirmação.
+* **Específico:** Implementar uma aplicação web centralizada para gestão e reserva pontual de laboratórios, salas de estudo e auditórios, com autenticação por e-mail institucional, controlo de acesso por perfil (RBAC), deteção automática de conflitos de horário e notificações de confirmação, cancelamento e sobreposição por correio eletrónico.
 
 * **Mensurável:** Eliminar a $100\%$ as duplas marcações no mesmo espaço e intervalo horário, garantir que $100\%$ das operações de escrita exigem autenticação e validação de perfil, e assegurar um tempo de resposta inferior a $2\text{ segundos}$ nas operações de consulta e validação automática de reservas.
 
-* **Atingível:** Desenvolver a solução de forma iterativa e incremental por uma equipa de dois elementos, focando num Produto Mínimo Viável (MVP) com $3$ a $5$ casos de uso principais verificados por testes automatizados.
+* **Atingível:** Desenvolver a solução de forma iterativa e incremental por uma equipa de dois elementos, focando num Produto Mínimo Viável (MVP) com as funcionalidades nucleares verificadas por testes automatizados.
 
 * **Relevante:** Otimizar a taxa de ocupação dos espaços da instituição, reduzir falhas administrativas e garantir total rastreabilidade das marcações pontuais.
 
@@ -34,11 +34,11 @@ O **Sistema de Gestão de Reservas de Salas e Laboratórios** tem como propósit
 
 O sistema destina-se a três perfis principais de utilizadores internos da instituição de ensino superior, cada um com necessidades e níveis de permissão distintos:
 
-| Perfil de Utilizador | Descrição e Papel na Instituição | Necessidades Principais no Sistema | 
-| ----- | ----- | ----- | 
-| **Alunos** | Estudantes matriculados na instituição que necessitam de espaços para trabalho autónomo, estudo em grupo ou atividades académicas autorizadas. | Autenticar-se na plataforma; consultar espaços disponíveis; efetuar reservas pontuais nos espaços elegíveis para o seu perfil; consultar, receber confirmação e cancelar as suas próprias reservas. | 
-| **Docentes** | Professores e investigadores que necessitam de espaços para aulas extraordinárias, sessões de orientação, seminários, provas ou trabalho laboratorial. | Autenticar-se na plataforma; consultar disponibilidade detalhada de laboratórios, salas de estudo e auditórios; efetuar reservas pontuais com prioridade adequada ao perfil docente; gerir, receber confirmação e cancelar as suas marcações. | 
-| **Serviços Administrativos** | Funcionários responsáveis pela gestão logística, manutenção e coordenação operacional dos espaços físicos da escola. | Autenticar-se com privilégios de administração; gerir utilizadores e perfis de acesso; criar, editar e gerir o catálogo de espaços (capacidade, tipologia, estado ativo/em manutenção); aplicar bloqueios administrativos e supervisionar todas as marcações. | 
+| Perfil de Utilizador | Descrição e Papel na Instituição | Necessidades Principais no Sistema |
+| :--- | :--- | :--- |
+| **Alunos (`Aluno`)** | Estudantes matriculados na instituição que necessitam de espaços para trabalho autónomo, estudo em grupo ou atividades académicas autorizadas. | Autenticar-se na plataforma com e-mail institucional; consultar espaços disponíveis; efetuar reservas pontuais nos espaços elegíveis para o seu perfil; consultar, receber confirmação e cancelar as suas próprias reservas; alterar a própria palavra-passe. |
+| **Docentes (`Docente`)** | Professores e investigadores que necessitam de espaços para aulas extraordinárias, sessões de orientação, seminários, provas ou trabalho laboratorial. | Autenticar-se na plataforma com e-mail institucional; consultar disponibilidade detalhada de laboratórios, salas de estudo e auditórios; efetuar reservas pontuais com prioridade hierárquica sobre reservas de alunos; gerir, receber confirmação e cancelar as suas marcações; alterar a própria palavra-passe. |
+| **Serviços Administrativos (`Administrativo`)** | Funcionários responsáveis pela gestão logística, manutenção e coordenação operacional dos espaços físicos da escola. | Autenticar-se com privilégios totais de administração; gerir contas de utilizadores; criar, editar e gerir o catálogo de espaços (capacidade, tipologia, agendamento/edição de períodos de manutenção definidos e desativação por tempo indeterminado); efetuar reservas pontuais em nome de alunos ou docentes sem restrições, aplicar bloqueios operacionais e supervisionar, sobrepor ou cancelar qualquer marcação. |
 
 ## 4. Âmbito do Produto
 
@@ -46,11 +46,11 @@ Em conformidade com as boas práticas de Engenharia de Requisitos, define-se exp
 
 ### 4.1. Dentro do Âmbito (In-Scope)
 
-* **Autenticação e Gestão de Sessão:** Registo/gestão de contas locais, início e encerramento de sessão (*login*/*logout*) com armazenamento seguro de credenciais (*password hashing*) e proteção de rotas.
+* **Autenticação e Gestão de Sessão:** Provisionamento de uma conta inicial de administrador (`Administrativo`) a partir da qual os Serviços Administrativos criam e gerem internamente as contas locais utilizando o **endereço de e-mail institucional como nome de utilizador (*username*)** (sem auto-registo público, sem recuperação automática de palavra-passe e com perfil fixo por conta), início e encerramento de sessão (*login*/*logout*) com armazenamento seguro de credenciais (*password hashing*), alteração da própria palavra-passe e proteção de rotas.
 
-* **Controlo de Acesso Lógico (Autorização por Perfil / RBAC):** Aplicação rigorosa de permissões diferenciadas por perfil (`Aluno`, `Docente`, `Administrativo`), controlando tanto o acesso às funcionalidades da aplicação como a elegibilidade e prioridade para reservar cada tipologia de espaço e gerir reservas de terceiros.
+* **Controlo de Acesso Lógico (Autorização por Perfil / RBAC):** Aplicação rigorosa de permissões diferenciadas por perfil (`Aluno`, `Docente`, `Administrativo`), controlando tanto o acesso às funcionalidades da aplicação como a elegibilidade e prioridade hierárquica para reservar cada tipologia de espaço e gerir reservas de terceiros.
 
-* **Gestão do Catálogo de Espaços:** Registo e manutenção das salas abrangidas pelo sistema (capacidade máxima, localização e estado operacional), limitadas exclusivamente a três categorias:
+* **Gestão do Catálogo de Espaços:** Registo e manutenção não destrutiva das salas abrangidas pelo sistema (capacidade máxima, localização, lista descritiva de recursos fixos, estado permanente `Ativo` ou `Inativo` por tempo indeterminado, e agendamento/edição de janelas temporais definidas de manutenção, apresentados aos alunos e docentes simplesmente como `Indisponível` durante períodos inativos ou em manutenção), limitadas exclusivamente a três categorias:
 
   1. **Laboratórios diversos** (ex.: Informática, Eletrónica, Redes/Hardware);
 
@@ -58,15 +58,15 @@ Em conformidade com as boas práticas de Engenharia de Requisitos, define-se exp
 
   3. **Auditórios**.
 
-* **Consulta de Disponibilidade:** Pesquisa e listagem tabular filtrável de espaços livres e ocupados por tipo de espaço, data e intervalo horário.
+* **Consulta de Disponibilidade:** Pesquisa e listagem tabular filtrável de espaços livres, ocupados e indisponíveis por tipo de espaço, data, intervalo horário, lotação e equipamentos fixos.
 
-* **Gestão de Reservas Pontuais e Bloqueios:** Criação, consulta e cancelamento de marcações avulsas (não recorrentes) por utilizadores autenticados, bem como criação de bloqueios operacionais (ex.: manutenção) pelos Serviços Administrativos.
+* **Gestão de Reservas Pontuais e Bloqueios:** Criação, consulta e cancelamento de marcações avulsas (não recorrentes) por utilizadores autenticados (sendo que os Serviços Administrativos efetuam reservas em nome de um `Aluno` ou `Docente`), bem como criação de bloqueios operacionais (ex.: limpeza, eventos institucionais) pelos Serviços Administrativos.
 
 * **Validação Automática de Conflitos:** Impedimento automático de reservas sobrepostas no mesmo espaço e intervalo temporal antes da gravação.
 
-* **Notificações de Confirmação:** Envio/apresentação de notificações limitadas exclusivamente à **confirmação de reserva** e à **confirmação de cancelamento**.
+* **Notificações Automáticas por E-mail:** Envio assíncrono de notificações por correio eletrónico (via SMTP) aquando da **confirmação**, **cancelamento** ou **sobreposição** de uma reserva ativa.
 
-*   **Auditoria Básica de Marcações:** Registo do autor, data/hora de criação, estado da reserva (`Confirmada`, `Cancelada` ou `Sobreposta`) e registo de cancelamento.
+* **Auditoria de Marcações e Bloqueios:** Registo histórico não destrutivo do autor, data/hora de criação e transições de estado (`Confirmada`, `Concluída`, `Cancelada` ou `Sobreposta`) de reservas, períodos de manutenção e bloqueios administrativos.
 
 ### 4.2. Fora do Âmbito (Out-of-Scope)
 
@@ -76,9 +76,9 @@ Em conformidade com as boas práticas de Engenharia de Requisitos, define-se exp
 
 * **Controlo de Acesso Físico (IoT/Hardware):** O sistema limita-se à gestão lógica das marcações e permissões na aplicação web. Não contempla integração com fechaduras eletrónicas, leitores de cartões RFID, torniquetes ou sensores presenciais à porta das salas.
 
-* **Gestão de Equipamentos, Inventário e Consumíveis:** Não é gerido o empréstimo individual de computadores portáteis, kits de eletrónica ou consumíveis existentes no interior dos laboratórios, nem pedidos de reparação de avarias.
+* **Gestão de Equipamentos, Inventário e Consumíveis:** Não é gerido o empréstimo individual de computadores portáteis, kits de eletrónica ou consumíveis existentes no interior dos laboratórios, nem pedidos de reparação de avarias (registando-se apenas a descrição informativa dos equipamentos fixos instalados na sala).
 
-* **Notificações Avançadas e Lembretes:** Estão excluídos lembretes agendados de proximidade de reserva, alertas de alteração de perfil ou notificações via SMS.
+* **Notificações Avançadas e Lembretes:** Estão excluídos lembretes agendados de proximidade de reserva, alertas de criação/alteração/desativação de conta ou notificações via SMS.
 
 * **Integrações com Sistemas Externos (SSO/ERP/Faturação):** A autenticação é gerida localmente na própria aplicação, sem integração com autenticação federada institucional (LDAP/Active Directory/OAuth), sistemas de gestão académica (secretaria/ERP) ou processamento de pagamentos/aluguer comercial.
 
@@ -88,8 +88,8 @@ O sistema será concebido como uma aplicação web acessível através de navega
 
 * **Servidor:** Linux (Debian 13) com servidor web Nginx;
 
-* **Persistência de Dados:** Base de dados relacional MariaDB;
+* **Persistência de Dados:** Base de dados relacional MariaDB (configurada no fuso horário institucional **`Europe/Lisbon`**);
 
-* **Lógica de Negócio (Backend):** PHP estruturado;
+* **Lógica de Negócio (Backend):** PHP estruturado (com fuso horário institucional **`Europe/Lisbon`** explicitamente configurado) e tarefas agendadas (*cron*) para despacho assíncrono de correio eletrónico via servidor SMTP e atualização horária do estado de reservas terminadas para `Concluída`;
 
-* **Interface de Utilizador (Frontend):** HTML5, CSS3, Bootstrap, JavaScript, jQuery e DataTables.
+* **Interface de Utilizador (Frontend):** HTML5, CSS3, Bootstrap 5, JavaScript, jQuery e DataTables.

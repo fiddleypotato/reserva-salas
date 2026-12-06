@@ -14,7 +14,7 @@ Cada risco é classificado segundo a sua **Probabilidade** de ocorrência (`Baix
 
 * **Estratégias de Resposta:** `Evitar` (alterar o plano para eliminar a causa), `Mitigar` (reduzir probabilidade ou impacto), `Transferir` (passar o impacto a terceiros) e `Aceitar` (assumir e preparar contingência).
 
-## 2. Tabela de Registo de RiscosQuem são esses placeholders?
+## 2. Tabela de Registo de Riscos
 
 | ID | Risco | Tipo | Prob. | Imp. | Nível | Resposta e Plano de Ação | Dono | 
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | 
